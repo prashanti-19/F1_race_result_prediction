@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-f1">F1</span>
+      <span class="logo-pred">PREDICT</span>
+    </div>
+
+    <!-- DB status + auto-populate -->
+    <div id="dbBanner" class="db-banner">
+      <div class="db-banner-title">Checking database…</div>
+    </div>
+
+    <form id="configForm">
+      <div class="field-group">
+        <label class="field-label">Season</label>
+        <select id="yearSel" name="year">
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+          <option value="2024" selected>2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Race</label>
+        <select id="raceSel" name="round">
+          <option>Loading…</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Era weight decay (α)</label>
+        <div class="slider-row">
+          <input type="range" id="alphaSlider" min="0" max="80" step="5" value="40">
+          <span class="slider-val" id="alphaVal">0.40</span>
+        </div>
+        <p class="field-hint">Higher α = cross-era data contributes less</p>
+      </div>
+
+      <button type="submit" id="predictBtn" class="btn-predict">
+        <span class="btn-text">Run prediction</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <div id="eraTag" class="era-tag"></div>
+    </form>
+
+    <div class="sidebar-footer">
+      <p>Data from FastF1 + your DB.<br>Trains only on races before the chosen one.</p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">⏱</div>
+      <h2>Select a race and run a prediction</h2>
+      <p>The model trains on all prior races in the DB,<br>then predicts grid → finish for each driver.</p>
+    </div>
+
+    <div id="loadingState" class="loading-state" style="display:none;">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Loading qualifying data…</p>
+    </div>
+
+    <div id="results" style="display:none;">
+
+      <!-- Header -->
+      <div class="results-header">
+        <div>
+          <h1 id="raceTitle"></h1>
+          <div class="results-meta" id="resultsMeta"></div>
+        </div>
+        <div class="metrics-row" id="metricsRow"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="predictions">Predictions</button>
+        <button class="tab" data-tab="model">Model</button>
+        <button class="tab" data-tab="compare">Compare</button>
+      </div>
+
+      <!-- Predictions tab -->
+      <div class="tab-content" id="tab-predictions">
+        <div class="table-wrap">
+          <table id="predTable">
+            <thead>
+              <tr>
+                <th class="col-rank">Pred</th>
+                <th>Driver</th>
+                <th>Team</th>
+                <th class="col-num">Grid</th>
+                <th class="col-num">Finish</th>
+                <th class="col-num">±Pos</th>
+                <th class="col-prob">P(improve 2+)</th>
+                <th class="col-tag">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="predBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Model tab -->
+      <div class="tab-content hidden" id="tab-model">
+        <div class="model-grid">
+          <div class="model-card">
+            <h3>Era weighting</h3>
+            <div id="eraBreakdown"></div>
+          </div>
+          <div class="model-card">
+            <h3>Feature importance</h3>
+            <div id="featureImportance"></div>
+          </div>
+          <div class="model-card full">
+            <h3>Adaptive thresholds</h3>
+            <div id="thresholdsDisplay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare tab -->
+      <div class="tab-content hidden" id="tab-compare">
+        <p class="compare-hint">Enter actual finishing positions to score the prediction.</p>
+        <div class="table-wrap">
+          <table id="compareTable">
+            <thead>
+              <tr>
+                <th>Driver</th>
+                <th class="col-num">Grid</th>
+                <th class="col-num">Predicted</th>
+                <th class="col-num">Actual</th>
+                <th class="col-num">Error</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center;" id="manualScoreRow">
+          <button class="btn-secondary" onclick="scoreComparison()">Score it →</button>
+          <div id="scoreResult" class="score-result"></div>
+        </div>
+      </div>
+
+    </div><!-- /results -->
+  </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
