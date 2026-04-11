@@ -1,4 +1,4 @@
-# F1 Predictor — Web App
+# F1 Predictor
 
 Pick any historical race, run the model (trained only on prior races), and compare predictions to reality.
 
@@ -55,5 +55,7 @@ f1_predictor/
     ├── css/style.css
     └── js/app.js
 ```
-Currently working on:
+
+## Currently working on
+
 Modularity and Increasing prediction accuracy
