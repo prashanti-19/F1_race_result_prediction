@@ -7,7 +7,7 @@ Pick any historical race, run the model (trained only on prior races), and compa
 ```bash
 cd f1_predictor
 py pip install -r requirements.txt
-python app.py
+py app.py
 ```
 
 Then open **http://localhost:5000** in your browser.
@@ -16,10 +16,8 @@ Then open **http://localhost:5000** in your browser.
 
 The app reads race results from `f1_data.db` (the same SQLite database your original script uses).
 
-- If you already have `f1_data.db` from your existing predictor, just copy it here — the app will use it directly.
-- If the DB is empty, populate it by running your original `fetch_historical_data()` function first.
-
-The FastF1 cache (`fastf1_cache/`) is also shared — copy it over to avoid re-downloading.
+- If you already have `f1_data.db` — the app will use it directly.
+- If the DB is empty, repopulate it first before running, this might take a while.
 
 ## How it works
 
@@ -57,11 +55,3 @@ f1_predictor/
     ├── css/style.css
     └── js/app.js
 ```
-
-## Troubleshooting
-
-**"Not enough historical data"** — your DB is empty. Run `fetch_historical_data()` from your original script first.
-
-**"Could not load qualifying data"** — FastF1 couldn't fetch the session. Check your internet connection or FastF1 cache.
-
-**Slow first prediction** — the model trains from scratch each time. For large DBs this can take 10–30 seconds. Results are not cached between requests.

@@ -14,16 +14,8 @@ import warnings
 import logging
 import threading
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import (
-    RandomForestClassifier, GradientBoostingClassifier,
-    RandomForestRegressor, GradientBoostingRegressor, VotingRegressor,
-    ExtraTreesClassifier
-)
-from sklearn.linear_model import Ridge
-from sklearn.svm import SVC
-from sklearn.metrics import precision_score, fbeta_score, accuracy_score
-from sklearn.calibration import CalibratedClassifierCV
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
 from sklearn.model_selection import StratifiedKFold, KFold
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 import time
