@@ -55,3 +55,5 @@ f1_predictor/
     ├── css/style.css
     └── js/app.js
 ```
+Currently working on:
+Modularity and Increasing prediction accuracy
